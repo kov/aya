@@ -1,6 +1,6 @@
 use core::ffi::c_void;
 
-use crate::{helpers::bpf_probe_read, EbpfContext};
+use crate::{helpers::bpf_probe_read_kernel, EbpfContext};
 
 pub struct TracePointContext {
     ctx: *mut c_void,
@@ -12,7 +12,7 @@ impl TracePointContext {
     }
 
     pub unsafe fn read_at<T>(&self, offset: usize) -> Result<T, i64> {
-        bpf_probe_read(self.ctx.add(offset) as *const T)
+        bpf_probe_read_kernel(self.ctx.add(offset) as *const T)
     }
 }
 
